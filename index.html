@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحسين الأرناؤوط — مصوّر فوتوغرافي</title>
+<meta name="description" content="الحسين الأرناؤوط — مصوّر متخصص في العمارة والأكل وحياة الشارع، ومدرّب تصوير بالهاتف.">
+<meta name="theme-color" content="#0c0c0b">
+<style>
+@font-face{font-family:"Alexandria";src:url("fonts/Alexandria.ttf") format("truetype");font-weight:100 900;font-display:swap}
+:root{--bg:#0c0c0b;--bg2:#131312;--fg:#f2eee7;--mute:#8e8981;--line:#2a2926;--accent:#d6b06f;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:"Alexandria",system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--accent);text-transform:uppercase;font-weight:400}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:999px;font-size:14px;font-weight:400;transition:.3s var(--ease);white-space:nowrap}
+.btn-solid{background:var(--fg);color:#111}
+.btn-solid:hover{background:var(--accent)}
+.btn-line{border:1px solid rgba(255,255,255,.35)}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.ig-ico{width:17px;height:17px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:10;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(12,12,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font-size:15px;font-weight:600;letter-spacing:.38em;direction:ltr}
+.logo b{color:var(--accent);font-weight:600}
+.menu{display:flex;gap:30px;font-size:14px}
+.menu a{color:rgba(242,238,231,.78);transition:.25s}
+.menu a:hover{color:var(--accent)}
+.nav-ig{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);transition:.25s}
+.nav-ig:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:760px){.menu{display:none}}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease,transform 9s linear}
+.slide.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.25) 60%,rgba(12,12,11,.96) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,9vh,96px)}
+.hero h1{font-size:clamp(40px,8.5vw,104px);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin:14px 0 6px}
+.hero .en{font-size:clamp(13px,1.6vw,17px);letter-spacing:.42em;color:rgba(242,238,231,.7);direction:ltr;text-align:right}
+.hero p.lead{max-width:520px;color:rgba(242,238,231,.8);font-size:clamp(14px,1.6vw,17px);margin:22px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.dots{position:absolute;z-index:3;left:22px;bottom:clamp(48px,9vh,96px);display:flex;flex-direction:column;gap:10px}
+.dots button{width:3px;height:22px;background:rgba(255,255,255,.3);border-radius:3px;transition:.4s}
+.dots button.on{background:var(--accent);height:40px}
+.scroll{position:absolute;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.5);direction:ltr}
+
+/* about */
+section{padding:clamp(80px,12vw,150px) 0}
+.about .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(36px,7vw,110px);align-items:center}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:4px;filter:grayscale(.15)}
+.portrait::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid var(--accent);border-radius:4px;z-index:-1;opacity:.55}
+.about h2,.sec-head h2{font-size:clamp(28px,4.2vw,52px);font-weight:600;line-height:1.2;margin:14px 0 22px;letter-spacing:-.01em}
+.about p{color:#bdb7ae;font-size:16px;max-width:560px}
+.about p+p{margin-top:14px}
+.nums{display:flex;gap:clamp(26px,5vw,56px);margin:38px 0 36px;padding-top:30px;border-top:1px solid var(--line)}
+.nums strong{display:block;font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.1;color:var(--fg)}
+.nums span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}.portrait{max-width:420px;margin-inline:auto 22px}}
+
+/* services */
+.services{background:var(--bg2)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head p{color:var(--mute);max-width:380px;font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+.card{position:relative;aspect-ratio:3/4.2;border-radius:4px;overflow:hidden;cursor:pointer;text-align:start}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.82))}
+.card div{position:absolute;inset:auto 0 0 0;z-index:2;padding:20px}
+.card small{font-size:11px;color:var(--accent);letter-spacing:.2em}
+.card h3{font-size:clamp(17px,2vw,22px);font-weight:500;margin:4px 0 2px}
+.card span{font-size:12px;color:rgba(255,255,255,.65)}
+
+/* training */
+.training .wrap{display:grid;grid-template-columns:6fr 5fr;gap:clamp(36px,7vw,100px);align-items:center}
+.tr-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.training h2{font-size:clamp(30px,4.6vw,58px);font-weight:700;line-height:1.1;margin:14px 0 18px}
+.training p{color:#bdb7ae;max-width:480px}
+.training ul{list-style:none;margin:26px 0 32px;border-top:1px solid var(--line)}
+.training li{display:flex;gap:16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line);font-size:15px}
+.training li span{color:var(--accent);font-size:12px;letter-spacing:.1em}
+@media(max-width:860px){.training .wrap{grid-template-columns:1fr}}
+.hl{color:var(--accent);font-weight:400}
+/* portfolio */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px 0 26px;position:sticky;top:70px;z-index:5;background:linear-gradient(var(--bg) 78%,transparent)}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:0 0 auto;padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute);transition:.25s}
+.filters button:hover{color:var(--fg)}
+.filters button.on{background:var(--fg);color:#111;border-color:var(--fg)}
+.filters button i{font-style:normal;font-size:11px;opacity:.6;margin-inline-start:6px}
+.grid{columns:2;column-gap:8px}
+@media(min-width:700px){.grid{columns:3;column-gap:12px}}
+@media(min-width:1150px){.grid{columns:4}}
+.tile{break-inside:avoid;margin-bottom:8px;position:relative;overflow:hidden;border-radius:3px;background:#1a1917;display:block;width:100%;opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s var(--ease)}
+@media(min-width:700px){.tile{margin-bottom:12px}}
+.tile.in{opacity:1;transform:none}
+.tile img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.tile em{position:absolute;inset:auto 0 0 0;padding:30px 14px 11px;font-style:normal;font-size:12px;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:.3s}
+.tile:hover em{opacity:1}
+
+/* contact */
+.contact{position:relative;text-align:center;overflow:hidden}
+.contact .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.22;filter:grayscale(.4)}
+.contact::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0%,var(--bg) 78%)}
+.contact .wrap{position:relative;z-index:2}
+.contact h2{font-size:clamp(34px,6.5vw,80px);font-weight:700;line-height:1.1;margin:16px 0 18px;letter-spacing:-.02em}
+.contact p{color:#bdb7ae;max-width:480px;margin:0 auto 34px}
+.contact .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.handle{display:block;margin-top:26px;color:var(--mute);font-size:13px;direction:ltr}
+
+footer{border-top:1px solid var(--line);padding:26px 0 34px;font-size:12px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:30;background:rgba(7,7,6,.97);display:none;flex-direction:column;touch-action:pan-y}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:13px;color:var(--mute)}
+.lb-top b{color:var(--fg);font-weight:500}
+.lb-x{font-size:28px;line-height:1;width:42px;height:42px}
+.lb-stage{flex:1;display:grid;place-items:center;position:relative;min-height:0;padding:0 8px 22px}
+.lb-stage img{max-width:100%;max-height:calc(100vh - 112px);object-fit:contain;transition:opacity .25s;user-select:none;-webkit-user-drag:none}
+.lb-stage img.fade{opacity:0}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.07);font-size:24px;display:none}
+@media(hover:hover){.lb-nav{display:grid;place-items:center}}
+.lb-nav:hover{background:rgba(255,255,255,.16)}
+.lb-prev{right:20px}.lb-next{left:20px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol></svg>
+
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top">ARNOUT<b>.</b></a>
+  <div class="menu"><a href="#work">الأعمال</a><a href="#services">التخصصات</a><a href="#training">الدورات</a><a href="#about">عنّي</a><a href="#contact">تواصل</a></div>
+  <a class="nav-ig" data-ig aria-label="انستقرام"><svg class="ig-ico"><use href="#ig"/></svg></a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="slides" id="slides"></div>
+  <div class="hero-in wrap">
+    <div class="eyebrow">Architecture · Food · Street</div>
+    <h1 id="heroName"></h1>
+    <div class="en" id="heroEn"></div>
+    <p class="lead">مصوّر متخصص في <b class="hl">العمارة</b> و<b class="hl">الأكل</b> و<b class="hl">حياة الشارع</b>، ومدرّب تصوير بالهاتف.</p>
+    <div class="cta">
+      <a class="btn btn-solid" href="#work">شاهد الأعمال ←</a>
+      <a class="btn btn-line" data-ig><svg class="ig-ico"><use href="#ig"/></svg> انستقرام</a>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<section class="about" id="about"><div class="wrap">
+  <div class="portrait reveal"><img src="me.jpg" alt="الحسين الأرناؤوط"></div>
+  <div class="reveal">
+    <div class="eyebrow">About · عنّي</div>
+    <h2>أهلاً، أنا <span id="aboutName"></span></h2>
+    <p>مصوّر فوتوغرافي من ليبيا، متخصص في ثلاثة مجالات: <b class="hl">تصوير العمارة</b> والمساحات الداخلية، و<b class="hl">تصوير الأكل</b> للمطاعم والحلويات، و<b class="hl">حياة الشارع</b> بين المدن القديمة والسفر.</p>
+    <p>وإلى جانب التصوير، أدرّب على <b class="hl">التصوير بالهاتف</b>: كيف تصنع صورة احترافية بالجوال الذي في جيبك.</p>
+    <div class="nums" id="nums"></div>
+    <a class="btn btn-line" href="#contact">احجز جلسة تصوير</a>
+  </div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><div class="eyebrow">Specialties · التخصصات</div><h2>تخصصاتي</h2></div>
+    <p>اضغط على أي تخصص لترى أعماله في المعرض.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="training" id="training"><div class="wrap">
+  <div class="tr-img reveal"><img src="photos/training-001.jpg" alt="" loading="lazy"></div>
+  <div class="reveal">
+    <div class="eyebrow">Mobile Photography · تدريب</div>
+    <h2>تعلّم التصوير<br>بهاتفك.</h2>
+    <p>دورات عملية تعلّمك كيف تصنع صوراً احترافية بالجوال، من الفكرة حتى النشر.</p>
+    <ul>
+      <li><span>01</span>التكوين والزوايا وقواعد الكادر</li>
+      <li><span>02</span>قراءة الضوء الطبيعي واستغلاله</li>
+      <li><span>03</span>تصوير الأكل والمنتجات بالهاتف</li>
+      <li><span>04</span>تصوير الشارع والعمارة بالجوال</li>
+      <li><span>05</span>التعديل على تطبيقات الهاتف</li>
+    </ul>
+    <a class="btn btn-solid" data-ig>سجّل في الدورة ←</a>
+  </div>
+</div></section>
+
+<section class="work" id="work"><div class="wrap">
+  <div class="sec-head reveal">
+    <div><div class="eyebrow">Portfolio · الأعمال</div><h2>مختارات من أعمالي</h2></div>
+    <p id="workCount"></p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="contact" id="contact">
+  <div class="bg" id="contactBg"></div>
+  <div class="wrap reveal">
+    <div class="eyebrow">Contact · تواصل</div>
+    <h2>لنصنع صوراً<br>تبقى.</h2>
+    <p>لجلسة تصوير لمطعمك أو مشروعك المعماري، أو للتسجيل في دورة التصوير بالهاتف، راسلني على الانستقرام.</p>
+    <div class="cta" id="contactCta"></div>
+    <span class="handle" id="handle"></span>
+  </div>
+</section>
+
+<footer><div class="wrap"><span id="copy"></span><span>Photography Portfolio</span></div></footer>
+
+<div class="lb" id="lb" aria-modal="true" role="dialog">
+  <div class="lb-top"><span><b id="lbCat"></b> · <span id="lbNum"></span></span><button class="lb-x" id="lbX" aria-label="إغلاق">×</button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق">›</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="التالي">‹</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+/* ================= بياناتك — عدّلها هنا ================= */
+const PROFILE = {
+  name: "الحسين الأرناؤوط",
+  en: "HUSSEIN ARNOUT",
+  instagram: "husseinarnouti",
+  whatsapp: "",        // مثال: "218910000000" ليظهر زر واتساب
+  year: 2026,
+  hero: ["food-012", "street-003", "street-010", "food-025", "travel-021", "street-008"],   // صور الواجهة
+  contact: "travel-022",  // خلفية قسم التواصل
+  services: [          // [القسم، صورة الغلاف، وصف قصير]
+    ["food","food-019","مطاعم · حلويات · قوائم طعام"],
+    ["architecture","architecture-015","مبانٍ · ديكور داخلي · مساحات"],
+    ["street","street-002","مدن قديمة · ناس · لحظات"],
+    ["training","training-001","دورات تصوير بالجوال"]
+  ]
+};
+/* ======================================================== */
+
+const G = window.GALLERY.filter(c => c.items.length);
+const $ = id => document.getElementById(id);
+const IG = "https://instagram.com/" + PROFILE.instagram;
+const ICO = '<svg class="ig-ico"><use href="#ig"/></svg>';
+document.querySelectorAll("[data-ig]").forEach(a => { a.href = IG; a.target = "_blank"; a.rel = "noopener"; });
+$("heroName").textContent = PROFILE.name;
+$("heroEn").textContent = PROFILE.en;
+$("aboutName").textContent = PROFILE.name;
+const total = G.reduce((s, c) => s + c.items.length, 0);
+$("nums").innerHTML = `<div><strong>${total}</strong><span>صورة مختارة</span></div><div><strong>${G.length}</strong><span>مجالاً للتصوير</span></div><div><strong>+6,800</strong><span>لقطة في الأرشيف</span></div>`;
+$("workCount").textContent = `${total} صورة في ${G.length} أقسام — اضغط أي صورة لعرضها كاملة.`;
+$("contactCta").innerHTML = `<a class="btn btn-solid" href="${IG}" target="_blank" rel="noopener">${ICO} راسلني على انستقرام</a>` +
+  (PROFILE.whatsapp ? `<a class="btn btn-line" href="https://wa.me/${PROFILE.whatsapp}" target="_blank" rel="noopener">واتساب</a>` : "");
+$("handle").textContent = "@" + PROFILE.instagram;
+$("copy").textContent = `© ${PROFILE.year} ${PROFILE.name} — جميع الصور محفوظة الحقوق`;
+$("contactBg").style.backgroundImage = `url(photos/${PROFILE.contact}.jpg)`;
+
+/* nav */
+const nav = $("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 60);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* hero slideshow */
+const slidesEl = $("slides"), dotsEl = $("dots");
+const slides = PROFILE.hero.map((f, i) => {
+  const d = document.createElement("div"); d.className = "slide";
+  d.style.backgroundImage = `url(photos/${f}.jpg)`; slidesEl.appendChild(d);
+  const b = document.createElement("button"); b.setAttribute("aria-label", "صورة " + (i + 1));
+  b.onclick = () => { setSlide(i); restart(); }; dotsEl.appendChild(b);
+  return d;
+});
+let si = 0, timer;
+function setSlide(i){ si = i; slides.forEach((s, k) => s.classList.toggle("on", k === i)); [...dotsEl.children].forEach((b, k) => b.classList.toggle("on", k === i)); }
+function restart(){ clearInterval(timer); timer = setInterval(() => setSlide((si + 1) % slides.length), 5500); }
+requestAnimationFrame(() => { setSlide(0); restart(); });
+
+/* services */
+PROFILE.services.forEach(([slug, img, desc], i) => {
+  const c = slug === "training" ? {ar:"التصوير بالهاتف", en:"Mobile Training"} : G.find(x => x.slug === slug); if (!c) return;
+  const b = document.createElement("button"); b.className = "card reveal";
+  b.innerHTML = `<img src="photos/${img}.jpg" alt="${c.ar}" loading="lazy"><div><small>0${i + 1} · ${c.en.toUpperCase()}</small><h3>${c.ar}</h3><span>${desc}</span></div>`;
+  b.onclick = () => { if (slug === "training") return $("training").scrollIntoView({behavior:"smooth"}); show(slug); $("work").scrollIntoView({behavior:"smooth"}); };
+  $("cards").appendChild(b);
+});
+
+/* portfolio */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {rootMargin:"80px"});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+const fl = $("filters");
+const addF = (slug, label, n) => { const b = document.createElement("button"); b.dataset.slug = slug; b.innerHTML = `${label}<i>${n}</i>`; b.onclick = () => show(slug); fl.appendChild(b); };
+addF("all", "الكل", total);
+G.forEach(c => addF(c.slug, c.ar, c.items.length));
+function interleave(){ const q = G.map(c => c.items.map(it => ({...it, cat:c}))), out = []; while (q.some(a => a.length)) q.forEach(a => a.length && out.push(a.shift())); return out; }
+let list = [];
+function show(slug){
+  fl.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.slug === slug));
+  const cat = G.find(c => c.slug === slug);
+  list = cat ? cat.items.map(it => ({...it, cat})) : interleave();
+  const grid = $("grid"); grid.innerHTML = "";
+  list.forEach((p, i) => {
+    const t = document.createElement("button"); t.className = "tile";
+    t.innerHTML = `<img src="thumbs/${p.f}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" alt="${p.cat.ar}"><em>${p.cat.ar}</em>`;
+    t.onclick = () => open(i); grid.appendChild(t); io.observe(t);
+  });
+  const on = fl.querySelector("button.on"); if (on) on.scrollIntoView({inline:"center", block:"nearest"});
+}
+show("all");
+
+/* lightbox */
+let cur = 0; const lb = $("lb"), img = $("lbImg");
+function render(){
+  const p = list[cur]; img.classList.add("fade");
+  const n = new Image(); n.onload = () => { img.src = n.src; img.classList.remove("fade"); }; n.src = "photos/" + p.f;
+  $("lbCat").textContent = p.cat.ar; $("lbNum").textContent = `${cur + 1} / ${list.length}`;
+  [cur + 1, cur - 1].forEach(j => { if (list[j]) new Image().src = "photos/" + list[j].f; });
+}
+function open(i){ cur = i; lb.classList.add("open"); document.body.style.overflow = "hidden"; render(); }
+function close(){ lb.classList.remove("open"); document.body.style.overflow = ""; }
+const go = d => { cur = (cur + d + list.length) % list.length; render(); };
+$("lbX").onclick = close;
+$("lbNext").onclick = e => { e.stopPropagation(); go(1); };
+$("lbPrev").onclick = e => { e.stopPropagation(); go(-1); };
+$("lbStage").onclick = e => { if (e.target === e.currentTarget) close(); };
+addEventListener("keydown", e => { if (!lb.classList.contains("open")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") go(1); if (e.key === "ArrowRight") go(-1); });
+let sx = null;
+lb.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
+lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 45) go(dx > 0 ? 1 : -1); }, {passive:true});
+</script>
+</body>
+</html>
