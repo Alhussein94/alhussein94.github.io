@@ -142,12 +142,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute"><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></symbol></svg>
 
 <nav class="nav" id="nav"><div class="wrap">
   <a class="logo" href="#top">ARNOUT<b>.</b></a>
   <div class="menu"><a href="#work">الأعمال</a><a href="#services">التخصصات</a><a href="#training">الدورات</a><a href="#about">عنّي</a><a href="#contact">تواصل</a></div>
-  <a class="nav-ig" data-ig aria-label="انستقرام"><svg class="ig-ico"><use href="#ig"/></svg></a>
+  <div style="display:flex;gap:8px"><a class="nav-ig" data-yt aria-label="يوتيوب"><svg class="ig-ico"><use href="#yt"/></svg></a><a class="nav-ig" data-ig aria-label="انستقرام"><svg class="ig-ico"><use href="#ig"/></svg></a></div>
 </div></nav>
 
 <header class="hero" id="top">
@@ -160,6 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     <div class="cta">
       <a class="btn btn-solid" href="#work">شاهد الأعمال ←</a>
       <a class="btn btn-line" data-ig><svg class="ig-ico"><use href="#ig"/></svg> انستقرام</a>
+      <a class="btn btn-line" data-yt><svg class="ig-ico"><use href="#yt"/></svg> يوتيوب</a>
     </div>
   </div>
   <div class="dots" id="dots"></div>
@@ -199,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
       <li><span>04</span>تصوير الشارع والعمارة بالجوال</li>
       <li><span>05</span>التعديل على تطبيقات الهاتف</li>
     </ul>
-    <a class="btn btn-solid" data-ig>سجّل في الدورة ←</a>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-solid" data-ig>سجّل في الدورة ←</a><a class="btn btn-line" data-yt><svg class="ig-ico"><use href="#yt"/></svg> شروحاتي على يوتيوب</a></div>
   </div>
 </div></section>
 
@@ -241,6 +242,7 @@ const PROFILE = {
   name: "الحسين الأرناؤوط",
   en: "HUSSEIN ARNOUT",
   instagram: "husseinarnouti",
+  youtube: "https://youtube.com/@husseinarnouti8213",
   whatsapp: "",        // مثال: "218910000000" ليظهر زر واتساب
   year: 2026,
   hero: ["food-012", "street-003", "street-010", "food-025", "travel-021", "street-008"],   // صور الواجهة
@@ -259,6 +261,7 @@ const $ = id => document.getElementById(id);
 const IG = "https://instagram.com/" + PROFILE.instagram;
 const ICO = '<svg class="ig-ico"><use href="#ig"/></svg>';
 document.querySelectorAll("[data-ig]").forEach(a => { a.href = IG; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-yt]").forEach(a => { a.href = PROFILE.youtube; a.target = "_blank"; a.rel = "noopener"; });
 $("heroName").textContent = PROFILE.name;
 $("heroEn").textContent = PROFILE.en;
 $("aboutName").textContent = PROFILE.name;
@@ -266,6 +269,7 @@ const total = G.reduce((s, c) => s + c.items.length, 0);
 $("nums").innerHTML = `<div><strong>${total}</strong><span>صورة مختارة</span></div><div><strong>${G.length}</strong><span>مجالاً للتصوير</span></div><div><strong>+6,800</strong><span>لقطة في الأرشيف</span></div>`;
 $("workCount").textContent = `${total} صورة في ${G.length} أقسام — اضغط أي صورة لعرضها كاملة.`;
 $("contactCta").innerHTML = `<a class="btn btn-solid" href="${IG}" target="_blank" rel="noopener">${ICO} راسلني على انستقرام</a>` +
+  `<a class="btn btn-line" href="${PROFILE.youtube}" target="_blank" rel="noopener"><svg class="ig-ico"><use href="#yt"/></svg> قناتي على يوتيوب</a>` +
   (PROFILE.whatsapp ? `<a class="btn btn-line" href="https://wa.me/${PROFILE.whatsapp}" target="_blank" rel="noopener">واتساب</a>` : "");
 $("handle").textContent = "@" + PROFILE.instagram;
 $("copy").textContent = `© ${PROFILE.year} ${PROFILE.name} — جميع الصور محفوظة الحقوق`;
